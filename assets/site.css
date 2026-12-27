@@ -555,3 +555,10 @@ html:not(.boot) body { animation: mo-page .35s ease backwards; }
 .langsw { margin-left: auto; appearance: none; -webkit-appearance: none; background: rgba(255, 255, 255, .14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center; color: inherit; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; font: 700 13px/1 var(--f-body, inherit); padding: 8px 26px 8px 12px; cursor: pointer; }
 .langsw option { color: #0E1B2C; }
 .topbar .btn ~ .langsw, .topbar .burger ~ .langsw { margin-left: 0; }
+
+/* Couleur de la prestation = couleur choisie par le coach dans son agenda */
+.svc { --svc: var(--brand); position: relative; overflow: hidden; }
+.svc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--svc); }
+.svc__name { display: flex; align-items: center; gap: 10px; }
+.svc__dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--svc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--svc) 18%, transparent); }
+.svc .tag:first-child { background: color-mix(in srgb, var(--svc) 14%, var(--surface)); border-color: color-mix(in srgb, var(--svc) 35%, var(--line)); }

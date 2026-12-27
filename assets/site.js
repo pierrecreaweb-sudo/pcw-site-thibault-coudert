@@ -278,8 +278,8 @@
 
     const locName = (id) => (locations.find((l) => l.id === id) || {}).name;
     $("#services").innerHTML = services.map((s) => `
-      <article class="svc">
-        <div class="svc__top"><h3 class="svc__name">${esc(s.name)}</h3><span class="svc__price">${s.price_cents ? P.fmtPrice(s.price_cents) : "Sur demande"}</span></div>
+      <article class="svc" style="--svc:${/^#[0-9a-fA-F]{3,8}$/.test(s.color || "") ? s.color : "var(--brand)"}">
+        <div class="svc__top"><h3 class="svc__name"><i class="svc__dot" aria-hidden="true"></i>${esc(s.name)}</h3><span class="svc__price">${s.price_cents ? P.fmtPrice(s.price_cents) : "Sur demande"}</span></div>
         <div class="svc__meta">
           <span class="tag">${P.fmtDuration(s.duration_minutes)}</span>
           <span class="tag">${s.capacity > 1 ? `Jusqu'à ${s.capacity} joueurs` : "1 joueur"}</span>
