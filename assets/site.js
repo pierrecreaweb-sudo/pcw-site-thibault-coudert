@@ -133,7 +133,7 @@
       telephone: c.phone || undefined, email: c.email || undefined, url: location.href.split("#")[0],
       areaServed: site.coach.city || undefined,
       address: loc ? { "@type": "PostalAddress", streetAddress: loc.address, addressLocality: site.coach.city } : undefined,
-      makesOffer: (site.services || []).map((s) => ({ "@type": "Offer", name: s.name, price: (s.price_cents / 100).toFixed(2), priceCurrency: "EUR" })),
+      makesOffer: (site.services || []).filter((s) => s.price_cents > 0).map((s) => ({ "@type": "Offer", name: s.name, price: (s.price_cents / 100).toFixed(2), priceCurrency: "EUR" })),
     };
     const tag = document.createElement("script");
     tag.type = "application/ld+json";
@@ -273,7 +273,7 @@
     const locName = (id) => (locations.find((l) => l.id === id) || {}).name;
     $("#services").innerHTML = services.map((s) => `
       <article class="svc">
-        <div class="svc__top"><h3 class="svc__name">${esc(s.name)}</h3><span class="svc__price">${P.fmtPrice(s.price_cents)}</span></div>
+        <div class="svc__top"><h3 class="svc__name">${esc(s.name)}</h3><span class="svc__price">${s.price_cents ? P.fmtPrice(s.price_cents) : "Sur demande"}</span></div>
         <div class="svc__meta">
           <span class="tag">${P.fmtDuration(s.duration_minutes)}</span>
           <span class="tag">${s.capacity > 1 ? `Jusqu'à ${s.capacity} joueurs` : "1 joueur"}</span>
@@ -341,7 +341,7 @@
         ${sl ? row("Horaire", `${P.fmtTime(sl.starts_at, state.tz)} – ${P.fmtTime(sl.ends_at, state.tz)}`) : ""}
         ${loc ? row("Lieu", esc(loc.name)) : ""}
         ${s && s.capacity > 1 ? row("Joueurs", String(state.party)) : ""}
-        ${s ? row("Tarif", `${P.fmtPrice(s.price_cents)} <span class="muted" style="font-weight:500">à régler sur place</span>`) : ""}
+        ${s ? row("Tarif", s.price_cents ? `${P.fmtPrice(s.price_cents)} <span class="muted" style="font-weight:500">à régler sur place</span>` : "À voir avec le coach") : ""}
       </dl>
       <p class="note">Annulation gratuite en ligne jusqu'à ${coach.cancel_hours} h avant la séance.${coach.auto_confirm ? "" : " Votre demande sera validée par le coach."}</p>
     </aside>`;
@@ -354,7 +354,7 @@
           <span class="choice__dot" style="background:${esc(s.color || "var(--brand)")}"></span>
           <span><span class="choice__name">${esc(s.name)}</span><br>
           <span class="choice__meta">${P.fmtDuration(s.duration_minutes)} · ${s.capacity > 1 ? `jusqu'à ${s.capacity} joueurs` : "1 joueur"}${s.level ? " · " + esc(s.level) : ""}</span></span>
-          <span class="choice__price">${P.fmtPrice(s.price_cents)}</span>
+          <span class="choice__price">${s.price_cents ? P.fmtPrice(s.price_cents) : "Sur demande"}</span>
         </button>`).join("")}</div>`;
   }
 
