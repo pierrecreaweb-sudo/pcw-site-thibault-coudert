@@ -18,6 +18,8 @@
       if (q) { root.localStorage.setItem("pcw_lang", q[1]); return q[1]; }
     } catch (e) {}
     try { var s = root.localStorage.getItem("pcw_lang"); if (LANGS[s]) return s; } catch (e) {}
+    // Les robots (Google, Bing…) lisent le site en français : c'est la langue du contenu écrit dans les pages.
+    try { if (/bot|crawl|spider|lighthouse|pagespeed|slurp/i.test(root.navigator.userAgent || "")) return "fr"; } catch (e) {}
     var nav = (root.navigator && (root.navigator.languages || [root.navigator.language])) || [];
     for (var i = 0; i < nav.length; i++) {
       var l = String(nav[i] || "").slice(0, 2).toLowerCase();
