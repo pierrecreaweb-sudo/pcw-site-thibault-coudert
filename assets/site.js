@@ -127,18 +127,24 @@
     meta("og:description", c.seo_description || c.hero_subtitle); meta("og:url", canonical.href);
     meta("og:image", /^https:\/\//.test(theme.hero_image || "") ? theme.hero_image : (/^https:\/\//.test(theme.portrait_image || "") ? theme.portrait_image : ""));
     const loc = (site.locations || [])[0];
+    const img = /^https:\/\//.test(theme.hero_image || "") ? theme.hero_image : (/^https:\/\//.test(theme.portrait_image || "") ? theme.portrait_image : "");
     const ld = {
-      "@context": "https://schema.org", "@type": "LocalBusiness",
-      name: site.coach.display_name, description: c.seo_description || c.hero_subtitle,
-      telephone: c.phone || undefined, email: c.email || undefined, url: location.href.split("#")[0],
-      areaServed: site.coach.city || undefined,
-      address: loc ? { "@type": "PostalAddress", streetAddress: loc.address, addressLocality: site.coach.city } : undefined,
-      makesOffer: (site.services || []).filter((s) => s.price_cents > 0).map((s) => ({ "@type": "Offer", name: s.name, price: (s.price_cents / 100).toFixed(2), priceCurrency: "EUR" })),
+      "@context": "https://schema.org", "@type": "LocalBusiness", "@id": canonical.href.split("#")[0] + "#coach",
+      name: `${site.coach.display_name}, coach de padel`, description: c.seo_description || c.hero_subtitle,
+      url: canonical.href.split("#")[0], image: img || undefined,
+      telephone: c.phone || undefined, email: c.email || undefined,
+      sameAs: /^https:\/\//.test(c.instagram || "") ? [c.instagram] : undefined,
+      areaServed: site.coach.city ? { "@type": "City", name: site.coach.city } : undefined,
+      knowsAbout: ["Padel", "Cours de padel", "Coaching de padel"],
+      address: loc ? { "@type": "PostalAddress", streetAddress: loc.address, addressLocality: site.coach.city, addressRegion: "Occitanie", addressCountry: "FR" } : undefined,
+      location: loc ? { "@type": "Place", name: loc.name, hasMap: loc.maps_url || undefined } : undefined,
+      makesOffer: (site.services || []).filter((s) => s.price_cents > 0).map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, serviceType: "Cours de padel" }, price: (s.price_cents / 100).toFixed(2), priceCurrency: "EUR" })),
     };
-    const tag = document.createElement("script");
-    tag.type = "application/ld+json";
+    if (!ld.makesOffer.length) delete ld.makesOffer;
+    // Le balisage écrit au déploiement (#pcw-ld) est remplacé par la version à jour de la base.
+    let tag = document.getElementById("pcw-ld");
+    if (!tag) { tag = document.createElement("script"); tag.type = "application/ld+json"; tag.id = "pcw-ld"; document.head.appendChild(tag); }
     tag.textContent = JSON.stringify(ld);
-    document.head.appendChild(tag);
   }
 
   // --------------------------------------------------------- contenus ---
